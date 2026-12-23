@@ -7,6 +7,7 @@ date: 2026-09-21
 venue: "International Journal for Numerical and Analytical Methods in Geomechanics"
 authors: "Geng, J., and Borja, R. I."
 doi: "10.1002/nag.70445"
+pages: "50(18), 6380-6395"
 selected: true
 excerpt: "In conventional explicit SPH, the time step needed for stability can be very small."
 ---

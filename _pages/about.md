@@ -13,15 +13,11 @@ simulation: true
 
 At Stanford, I work with Professor Ronaldo I. Borja on the stability of particle simulations and the effects of soil variability on tunnel collapse.
 
-<div class="home-links">
-  <a href="{{ '/files/Jun_Geng_Curriculum_Vitae.pdf' | relative_url }}">CV (PDF)</a>
-  <a href="mailto:{{ site.author.email }}">Email</a>
-</div>
-
 <section id="research-interests" class="feature">
   <h2>Granular flow down a flume</h2>
   {% include simulation.html key="flume" %}
-  <p>With a time step five times the explicit stability limit, only the implicit and semi-implicit schemes remain stable on impact. <a href="{{ '/research/' | relative_url }}">Explore the simulations</a></p>
+  <p>With a time step five times the explicit stability limit, only the implicit and semi-implicit schemes remain stable on impact.</p>
+  <a href="{{ '/research/' | relative_url }}">Explore the simulations</a>
 </section>
 
 <section class="selections">
