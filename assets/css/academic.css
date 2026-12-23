@@ -272,8 +272,50 @@ html:has(.player.expanded) { overflow: hidden; }
 figcaption { margin-top: 0.7rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 figcaption a { white-space: nowrap; }
 .deposit { max-width: 27.5rem; margin: 2rem auto; }
-.deposit a { display: block; }
 .feature > a, .archive section > a { display: inline-block; margin-top: 0.75rem; }
+
+/* Updated Lagrangian formulation and benchmark results */
+#updated-lagrangian { container-type: inline-size; }
+.configuration {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 1.75rem;
+  margin-block: 1.5rem;
+}
+.configuration p, .kinematics dd { margin: 0; }
+.configuration figure { max-width: 29rem; margin-inline: auto; }
+.configuration a, .shear a, .deposit a { display: block; }
+.kinematics { margin: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+.kinematics > div {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.kinematics dt, .runtime th { font-weight: 600; color: var(--ink); }
+.runtime {
+  width: 100%;
+  margin-block: 1.25rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.runtime caption { color: var(--muted); text-align: left; font-size: 0.9rem; padding-bottom: 0.6rem; }
+.runtime th, .runtime td { text-align: right; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); }
+.runtime th:first-child { text-align: left; }
+.runtime thead { background: var(--wash); }
+.shear { max-width: 32rem; margin: 2rem auto; }
+@container (max-width: 38rem) {
+  .configuration, .kinematics > div { grid-template-columns: minmax(0, 1fr); }
+  .configuration { gap: 1.25rem; }
+  .kinematics > div { gap: 0.3rem; }
+}
+@media (max-width: 30rem) {
+  .runtime { font-size: 0.875rem; }
+  .runtime th, .runtime td { padding: 0.5rem 0.2rem; }
+}
 
 /* Papers and courses */
 .entry { padding-block: 1.25rem; border-top: 1px solid var(--rule); }

@@ -3,25 +3,68 @@ layout: archive
 title: Research
 permalink: /research/
 author_profile: true
-description: Simulations of granular flow, sand column collapse and tunnel failure using smoothed particle hydrodynamics.
+description: How Jun Geng and Ronaldo Borja use updated Lagrangian SPH to track large deformations, with simulations of sand column collapse and impact in a flume.
 simulation: true
 ---
 
-<p class="intro">How far can soil travel after it fails? I use meshfree methods to follow the motion of soil as it collapses, flows and comes to rest.</p>
+<p class="intro">I use smoothed particle hydrodynamics (SPH) to follow soil as a <a href="#granular-flow">sand column collapses</a> or a <a href="#flume">granular flow strikes a barrier</a>.</p>
+
+<section id="updated-lagrangian">
+  <h2>Why use updated Lagrangian SPH?</h2>
+  <div class="configuration">
+    <p>Each time step starts from the latest particle positions. The relative deformation gradient <b><var>f</var></b> measures how the soil stretches and rotates locally over that step. The new configuration then becomes the reference for the next step.</p>
+    <figure>
+      <a href="{{ '/assets/media/updated-lagrangian.webp' | relative_url }}"><img src="{{ '/assets/media/updated-lagrangian.webp' | relative_url }}" width="1440" height="671" alt="A material point moves from its reference position on the left to its new position on the right as the surrounding soil deforms."></a>
+      <figcaption>The circles show the same particle’s neighborhood at the start and end of one step.</figcaption>
+    </figure>
+  </div>
+  <dl class="kinematics">
+    <div>
+      <dt>Severe distortion</dt>
+      <dd>In total Lagrangian SPH, the reference stays fixed. As a tall column flattens, the map from its initial shape can become ill-conditioned. We avoid this difficulty by mapping between successive configurations.</dd>
+    </div>
+    <div>
+      <dt>Material history</dt>
+      <dd>As the soil spreads, new particles enter each neighborhood and others leave. Each particle retains its elastic state and plastic internal variables, so its response still reflects earlier loading.</dd>
+    </div>
+    <div>
+      <dt>Tensile instability</dt>
+      <dd>SPH particles can clump artificially under tension when kernels are evaluated entirely in the current configuration. Taking kernel gradients with respect to the updated reference helps prevent this instability.</dd>
+    </div>
+  </dl>
+  <p>We use <a href="{{ '/publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/' | relative_url }}#simple-shear">multiplicative elastoplasticity</a> to update stress during large rotations. In both tests below, our implicit and semi-implicit Newmark schemes remained stable at larger time steps without artificial viscosity.</p>
+</section>
 
 <section id="granular-flow">
   <h2>Granular column collapse</h2>
-  <p>When a column of dry sand is released, grains at the top fall and the base spreads. The three simulations start from the same column, 1.6 m high and 0.2 m wide, represented by 2,400 particles.</p>
+  <p>A column of dry sand, 1.6 m high and 0.2 m wide, collapses under gravity. All three simulations use 2,400 particles and a 0.05 ms step, five times the explicit Courant-Friedrichs-Lewy (CFL) limit.</p>
   {% include simulation.html key="column" %}
-  <p>Compare the deposits at 2 s. The implicit and semi-implicit schemes produce similar profiles. The explicit run leaves a more diffuse deposit, with particles spread farther along the base.</p>
-  <a href="{{ '/publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/' | relative_url }}">See the deposit profiles and paper</a>
+  <p>By 2 s, both updated Lagrangian solutions have settled into nearly identical profiles. The explicit solution shows a more diffuse deposit with a small hump near the front.</p>
+  <a href="{{ '/publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/' | relative_url }}#deposits">Compare the deposit profiles</a>
 </section>
 
 <section id="flume">
   <h2>Impact in an inclined flume</h2>
-  <p>Sand accelerates down a 45° slope and strikes a rigid barrier. Here the time step is 0.1 ms, five times the Courant-Friedrichs-Lewy (CFL) limit for the explicit scheme.</p>
+  <p>Sand accelerates down a 45° slope toward a rigid barrier. The implicit and explicit solutions agree closely at the CFL limit of 0.02 ms. All three runs shown here use 0.10 ms.</p>
   {% include simulation.html key="flume" %}
-  <p>At about 0.9 s, particles scatter in the explicit simulation on the right. The implicit and semi-implicit solutions remain stable through impact without artificial viscosity.</p>
+  <p>The explicit solution becomes unstable at about 0.90 s. Both updated Lagrangian schemes remain stable through impact. In a separate run, the fully implicit scheme remained stable even at <strong>ten times the explicit limit</strong> (0.20 ms).</p>
+</section>
+
+<section id="runtime">
+  <h2>Time step and runtime</h2>
+  <p>The fully implicit scheme <a href="{{ '/publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/' | relative_url }}#time-integration">corrects particle accelerations</a> and updates the neighbor lists at each iteration. The semi-implicit scheme uses the neighbor list at the start of the step and makes just two passes, one prediction and one correction.</p>
+  <table class="runtime">
+    <caption>For these timing runs on the same workstation, the explicit scheme used its CFL limit of 0.01 ms for the column and 0.02 ms for the flume.</caption>
+    <thead>
+      <tr><th scope="col">Scheme</th><th scope="col">Time step</th><th scope="col">Column</th><th scope="col">Flume</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Explicit</th><td>1× CFL</td><td>60 min</td><td>15 min</td></tr>
+      <tr><th scope="row">Fully implicit</th><td>5× CFL</td><td>34 min</td><td>13 min</td></tr>
+      <tr><th scope="row">Semi-implicit</th><td>5× CFL</td><td>11 min</td><td>5 min</td></tr>
+    </tbody>
+  </table>
+  <p>The semi-implicit scheme was fastest in both tests. In the fully implicit flume simulation, doubling the step to 0.20 ms raised the runtime from 13 to 60 minutes because each step required more iterations.</p>
   <a href="https://doi.org/10.1002/nag.70445">Read the SPH methods paper</a>
 </section>
 

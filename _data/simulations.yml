@@ -6,7 +6,7 @@ flume:
   interval: 0.01
   fps: 20
   poster_frame: 90
-  caption: "From left to right, implicit, semi-implicit and explicit SPH. Color indicates particle speed in m/s."
+  caption: "Fully implicit (left) and semi-implicit (center) updated Lagrangian SPH compared with explicit SPH (right). Color indicates particle speed in m/s."
 column:
   title: Granular column collapse
   width: 2160
@@ -15,4 +15,4 @@ column:
   interval: 0.10
   fps: 2.5
   poster_frame: 20
-  caption: "From left to right, implicit, semi-implicit and explicit SPH. Color indicates the magnitude of vertical velocity in m/s."
+  caption: "Fully implicit (left) and semi-implicit (center) updated Lagrangian SPH compared with explicit SPH (right). Color indicates the magnitude of vertical velocity in m/s."

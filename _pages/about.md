@@ -5,19 +5,18 @@ author_profile: true
 redirect_from:
   - /about/
   - /about.html
-description: Jun Geng develops particle methods for large deformations in soils and rocks at Stanford University.
+description: Jun Geng develops updated Lagrangian SPH methods at Stanford to model large deformations in soils and rocks, from granular flow to impact.
 simulation: true
 ---
 
-<p class="intro">I develop smoothed particle hydrodynamics (SPH) methods to simulate how soils and rocks deform and fail.</p>
-
-At Stanford, I work with Professor Ronaldo I. Borja on the stability of particle simulations and the effects of soil variability on tunnel collapse.
+<p class="intro">I study how soils and rocks deform and fail. At Stanford, I develop smoothed particle hydrodynamics (SPH) methods with Professor Ronaldo I. Borja.</p>
 
 <section id="research-interests" class="feature">
-  <h2>Granular flow down a flume</h2>
+  <h2>Updated Lagrangian SPH</h2>
+  <p>As sand flows down a slope, particles that started side by side can move far apart. We update the reference configuration at each step so that each particle can change neighbors while retaining its deformation history.</p>
   {% include simulation.html key="flume" %}
-  <p>With a time step five times the explicit stability limit, only the implicit and semi-implicit schemes remain stable on impact.</p>
-  <a href="{{ '/research/' | relative_url }}">Explore the simulations</a>
+  <p>In this flume test, our implicit and semi-implicit schemes remain stable without artificial viscosity, even with a time step <strong>five times the explicit stability limit</strong>. At 0.90 s, particles scatter near the barrier in the explicit simulation on the right.</p>
+  <a href="{{ '/research/' | relative_url }}#updated-lagrangian">How updated Lagrangian SPH works</a>
 </section>
 
 <section class="selections">
@@ -34,4 +33,4 @@ At Stanford, I work with Professor Ronaldo I. Borja on the stability of particle
 
 ## Background
 
-I began my PhD in September 2023, defended my dissertation in July 2026 and expect to graduate in April 2027. I hold an MS in Structural Engineering from Stanford University and a BEng in Structural Engineering from Jilin University.
+My doctoral research also examines how [variations in soil strength affect tunnel collapse]({{ '/research/' | relative_url }}#tunnels). I began my PhD in September 2023, defended my dissertation in July 2026 and expect to graduate in April 2027. I hold an MS in Structural Engineering from Stanford University and a BEng in Structural Engineering from Jilin University.
