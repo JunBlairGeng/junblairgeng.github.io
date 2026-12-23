@@ -1,6 +1,8 @@
 {% assign author = site.author %}
 <aside class="profile" aria-label="Academic profile">
-  <img class="portrait" src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}" width="540" height="720">
+  <div class="portrait">
+    <img src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}" width="1086" height="1448">
+  </div>
   <div class="identity">
     <p class="profile-name">{{ author.name }} <span>{{ author.pronouns }}</span></p>
     <p>{{ author.bio }}<br>{{ author.employer }}<br>{{ author.location }}</p>
