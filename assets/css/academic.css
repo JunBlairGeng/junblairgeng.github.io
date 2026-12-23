@@ -137,8 +137,8 @@ section { scroll-margin-top: 2rem; }
 /* Keep the full scientific frame, including its labels and color scale, above the controls. */
 .simulation { margin: 1.25rem 0; container-type: inline-size; }
 .player {
-  --top: 1rem;
-  --bottom: 3.5rem;
+  --top: 1.5rem;
+  --bottom: 3rem;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -148,16 +148,18 @@ section { scroll-margin-top: 2rem; }
   font-variant-numeric: tabular-nums;
 }
 .player[data-state] { padding-block: var(--top) var(--bottom); cursor: pointer; }
-.player:fullscreen { padding: 0; background: var(--cinema); border: 0; border-radius: 0; }
-.player:fullscreen video { height: 100%; object-fit: contain; }
+html:has(.player.expanded) { overflow: hidden; }
+.simulation:has(.expanded) { position: fixed; inset: 0; margin: 0; z-index: 2; overflow: hidden; }
+.player:is(:fullscreen, .expanded) { height: 100%; padding: 0; background: var(--cinema); border: 0; border-radius: 0; }
+.player:is(:fullscreen, .expanded) video { height: 100%; object-fit: contain; }
 .controls:not([hidden]) {
   position: absolute;
   inset: auto 0 0;
   display: flex;
   align-items: center;
-  padding: 1.75rem 0.5rem 0.1rem;
+  padding: 1.5rem 0.5rem 0.1rem;
   color: var(--paper);
-  background: linear-gradient(transparent, var(--scrim) 44%, var(--cinema));
+  background: linear-gradient(transparent, var(--scrim) 35%, var(--cinema));
   transition: opacity 160ms;
   cursor: default;
 }
@@ -182,9 +184,9 @@ section { scroll-margin-top: 2rem; }
 .controls svg { width: 1.5rem; fill: currentColor; }
 .controls .pause, .controls .replay, .controls .exit,
 .player:is([data-state="playing"], [data-state="ended"]) .play,
-.player:fullscreen .enter { display: none; }
+.player:is(:fullscreen, .expanded) .enter { display: none; }
 .player[data-state="playing"] .pause, .player[data-state="ended"] .replay,
-.player:fullscreen .exit { display: block; }
+.player:is(:fullscreen, .expanded) .exit { display: block; }
 .elapsed { margin-left: 0.3rem; }
 .elapsed::after { content: "/"; margin: 0 0.35rem; opacity: 0.7; }
 .clock { margin-left: auto; margin-right: 1rem; }
@@ -251,7 +253,7 @@ section { scroll-margin-top: 2rem; }
   font-weight: 600;
 }
 @container (max-width: 39rem) {
-  .player { --bottom: 3.875rem; font-size: 0.8125rem; }
+  .player { --top: 1rem; --bottom: 3.875rem; font-size: 0.8125rem; }
   .player[data-state="ready"] .toggle { left: 50%; top: calc(100% + 1.75rem); width: 3.25rem; }
   .controls:not([hidden]) { padding-inline: 0.2rem; }
   .clock { margin-right: 0.25rem; }
@@ -262,7 +264,7 @@ section { scroll-margin-top: 2rem; }
   .controls select { width: 2.7rem; }
   .elapsed::after { margin: 0 0.15rem; }
 }
-.player:fullscreen[data-state="ready"] .toggle { left: 50%; top: 50%; width: 4.25rem; }
+.player:is(:fullscreen, .expanded)[data-state="ready"] .toggle { left: 50%; top: 50%; width: 4.25rem; }
 @media (prefers-reduced-motion: reduce) {
   .player .controls, .player .toggle { transition: none; }
 }

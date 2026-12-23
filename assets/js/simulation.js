@@ -59,10 +59,26 @@ for (const player of document.querySelectorAll('.player')) {
     showFrame(frame);
   }
 
+  function updateSize() {
+    const label = document.fullscreenElement === player ? 'Exit fullscreen'
+      : player.classList.contains('expanded') ? 'Exit full window' : 'Fullscreen';
+    expand.setAttribute('aria-label', label);
+    expand.title = label + ' (f)';
+    reveal();
+  }
+
+  // Embedded browsers can limit fullscreen to the current tab.
+  function toggleWindow() {
+    player.classList.toggle('expanded');
+    updateSize();
+  }
+
   function fullscreen() {
     if (document.fullscreenElement === player) document.exitFullscreen();
-    else if (document.fullscreenEnabled) player.requestFullscreen();
-    else video.webkitEnterFullscreen();
+    else if (player.classList.contains('expanded')) toggleWindow();
+    else if (document.fullscreenEnabled) player.requestFullscreen().catch(toggleWindow);
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else toggleWindow();
   }
 
   player.addEventListener('click', event => {
@@ -95,21 +111,19 @@ for (const player of document.querySelectorAll('.player')) {
   speed.addEventListener('change', () => {
     video.playbackRate = Number(speed.value);
   });
-  expand.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
   expand.addEventListener('click', fullscreen);
-  player.addEventListener('fullscreenchange', () => {
-    const label = document.fullscreenElement === player ? 'Exit fullscreen' : 'Fullscreen';
-    expand.setAttribute('aria-label', label);
-    expand.title = label + ' (f)';
-    reveal();
-  });
+  player.addEventListener('fullscreenchange', updateSize);
 
   player.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && player.classList.contains('expanded')) {
+      toggleWindow();
+      return;
+    }
     if (event.target === speed || event.altKey || event.metaKey || event.ctrlKey) return;
     const key = event.key.toLowerCase();
     if (key === 'k' || (key === ' ' && event.target !== expand)) {
       togglePlayback();
-    } else if (key === 'f' && !expand.hidden) {
+    } else if (key === 'f') {
       fullscreen();
     } else if ((key === 'arrowleft' || key === 'arrowright') && player.dataset.state !== 'ready') {
       video.pause();
