@@ -5,10 +5,10 @@ category: conferences
 permalink: /publication/2026-03-05-retrogressive-slope-failure/
 date: 2026-03-05
 venue: "Geo-Congress 2026"
-citation: >-
-  del Castillo, E. M., and Geng, J. (2026). "Evaluation of retrogressive slope failure in sensitive clays under undrained conditions with Smoothed Particle Hydrodynamics."
-  <i>Geo-Congress 2026</i>, 149–158.
-  <a href="https://doi.org/10.1061/9780784486719.015">https://doi.org/10.1061/9780784486719.015</a>
+authors: "del Castillo, E. M., and Geng, J."
+doi: "10.1061/9780784486719.015"
+pages: "149-158"
+excerpt: "In sensitive clay, an initial failure can leave a new, unstable slope behind it."
 ---
 
-[View the published paper](https://doi.org/10.1061/9780784486719.015).
+In sensitive clay, an initial failure can leave a new, unstable slope behind it. We used smoothed particle hydrodynamics to follow the retreat of the failure surface under undrained conditions.

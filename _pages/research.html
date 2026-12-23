@@ -1,0 +1,37 @@
+---
+layout: archive
+title: Research
+permalink: /research/
+author_profile: true
+description: Simulations of granular flow, sand column collapse and tunnel failure using smoothed particle hydrodynamics.
+simulation: true
+---
+
+<p class="intro">How far can soil travel after it fails? I use meshfree methods to follow the motion of soil as it collapses, flows and comes to rest.</p>
+
+<section id="granular-flow">
+  <h2>Granular column collapse</h2>
+  <p>When a column of dry sand is released, grains at the top fall and the base spreads. The three simulations start from the same column, 1.6 m high and 0.2 m wide, represented by 2,400 particles.</p>
+  {% include simulation.html key="column" %}
+  <p>Compare the deposits at 2 s. The implicit and semi-implicit schemes produce similar profiles. The explicit run leaves a more diffuse deposit, with particles spread farther along the base.</p>
+  <a href="{{ '/publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/' | relative_url }}">See the deposit profiles and paper</a>
+</section>
+
+<section id="flume">
+  <h2>Impact in an inclined flume</h2>
+  <p>Sand accelerates down a 45° slope and strikes a rigid barrier. Here the time step is 0.1 ms, five times the Courant-Friedrichs-Lewy (CFL) limit for the explicit scheme.</p>
+  {% include simulation.html key="flume" %}
+  <p>At about 0.9 s, particles scatter in the explicit simulation on the right. The implicit and semi-implicit solutions remain stable through impact without artificial viscosity.</p>
+  <a href="https://doi.org/10.1002/nag.70445">Read the SPH methods paper</a>
+</section>
+
+<section id="tunnels">
+  <h2>Tunnel collapse in variable soils</h2>
+  <p>A tunnel face can intersect both weak and strong soil. I combine random field theory with SPH to investigate how the spatial distribution of soil properties affects the volume of collapsed material, ground settlement and runout inside the tunnel.</p>
+  <a href="{{ '/publication/2026-03-05-probabilistic-tunnel-collapse/' | relative_url }}">Read about the tunnel study</a>
+</section>
+
+<section>
+  <h2>Rock damage and soil arching</h2>
+  <p>My other projects examine how <a href="{{ '/publication/2025-06-01-nonlocal-damage-compaction-bands/' | relative_url }}">compaction bands form in porous rock</a> and how three-dimensional geometry affects load transfer above a moving trapdoor. I’m also interested in scientific machine learning for constitutive modeling.</p>
+</section>

@@ -5,10 +5,10 @@ category: manuscripts
 permalink: /publication/2024-06-14-sph-drained-undrained-loading/
 date: 2024-06-14
 venue: "International Journal for Numerical and Analytical Methods in Geomechanics"
-citation: >-
-  del Castillo, E. M., Fávero Neto, A. H., Geng, J., and Borja, R. I. (2024). "An SPH framework for drained and undrained loading over large deformations."
-  <i>International Journal for Numerical and Analytical Methods in Geomechanics</i>, 48(12), 3227–3257.
-  <a href="https://doi.org/10.1002/nag.3790">https://doi.org/10.1002/nag.3790</a>
+authors: "del Castillo, E. M., Fávero Neto, A. H., Geng, J., and Borja, R. I."
+doi: "10.1002/nag.3790"
+pages: "48(12), 3227-3257"
+excerpt: "We developed a smoothed particle hydrodynamics framework for large deformations under drained and undrained loading."
 ---
 
-[View the published article](https://doi.org/10.1002/nag.3790).
+We developed a smoothed particle hydrodynamics framework for large deformations under drained and undrained loading. The particle description lets us follow soil motion as the geometry changes.

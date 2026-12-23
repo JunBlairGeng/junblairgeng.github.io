@@ -4,10 +4,12 @@ collection: teaching
 type: "Teaching assistant"
 permalink: /teaching/cee-281/
 venue: "Stanford University"
-# The site displays the year; this date orders the latest teaching term.
 date: 2025-01-01
 location: "Stanford, CA"
-excerpt: "Winter 2023–2025; graduate-level course taught by Professor Ronaldo I. Borja."
+terms: "Winter 2023, 2024 and 2025"
+excerpt: "I led computing sessions on finite element analysis, from solving Poisson’s equation to modeling seepage around a pile."
 ---
 
-I was a teaching assistant for this graduate-level course in the winter quarters of 2023, 2024, and 2025 (about 20 students), taught by Professor Ronaldo I. Borja. I held office hours every other week, graded problem sets, and led supplementary computing sessions. These covered two-dimensional finite element solutions to Poisson's equation, fluid seepage around a pile, and cantilever beam bending with different element types, including how to avoid volumetric locking near the incompressible limit.
+I assisted about twenty graduate students each winter in Professor Ronaldo I. Borja’s course. I graded problem sets, held office hours every other week and led supplementary computing sessions.
+
+We began by solving Poisson’s equation on a unit square with FEniCS. Later exercises covered seepage around a pile and cantilever beam bending. Students compared element types to see why volumetric locking occurs near the incompressible limit and how to avoid it.

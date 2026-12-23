@@ -1,12 +1,17 @@
 ---
 layout: archive
-title: "Teaching"
+title: Teaching
 permalink: /teaching/
 author_profile: true
+description: Graduate courses in computational mechanics and plasticity at Stanford University.
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+<p class="lead">As a teaching assistant at Stanford, I helped graduate students translate mechanics theory into working numerical models.</p>
+{% assign courses = site.teaching | sort: 'date' | reverse %}
+{% for course in courses %}
+  <article class="entry">
+    <h2><a href="{{ course.url | relative_url }}">{{ course.title }}</a></h2>
+    <p class="venue">{{ course.terms }}</p>
+    <p>{{ course.excerpt }}</p>
+  </article>
 {% endfor %}

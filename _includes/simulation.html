@@ -1,0 +1,11 @@
+{% assign movie = site.data.simulations[include.key] %}
+{% assign file = include.key | prepend: '/assets/media/' | relative_url %}
+<figure class="simulation" data-interval="{{ movie.interval }}" data-fps="{{ movie.fps }}">
+  <video controls muted playsinline preload="metadata" width="{{ movie.width }}" height="{{ movie.height }}" src="{{ file }}.mp4" poster="{{ file }}.webp" aria-label="{{ movie.title }}" aria-describedby="{{ include.key }}-description"></video>
+  <div class="controls" hidden>
+    <button type="button" aria-label="Play {{ movie.title | downcase }}">Play</button>
+    <input type="range" min="0" max="{{ movie.frames | minus: 1 }}" step="1" value="{{ movie.poster_frame }}" aria-label="{{ movie.title }} simulation time">
+    <span class="clock"></span>
+  </div>
+  <figcaption id="{{ include.key }}-description">{{ movie.caption }} <a href="{{ file }}.mp4" aria-label="Open full-size video of {{ movie.title | downcase }}">Full size</a></figcaption>
+</figure>
