@@ -19,10 +19,7 @@
   --frame: #fefefe;
   --cinema: #101214;
   --scrim: rgb(13 16 18 / 80%);
-  --rail: rgb(253 254 253 / 55%);
   --control-hover: rgb(253 254 253 / 16%);
-  --playback: #ed0033;
-  --playback-hover: #c80020;
 }
 
 * { box-sizing: border-box; }
@@ -202,22 +199,25 @@ html:has(.player.expanded) { overflow: hidden; }
   margin: 0;
   width: calc(100% - 1.75rem);
   height: 1.5rem;
-  background: linear-gradient(to right, var(--playback) var(--played), var(--rail) var(--played)) center / 100% 4px no-repeat;
+  background: linear-gradient(to right, var(--link) var(--played), var(--rule) var(--played)) center / 100% 4px no-repeat;
   cursor: pointer;
 }
 .controls input::-webkit-slider-thumb {
   appearance: none;
-  width: 13px;
-  height: 13px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--paper);
   border-radius: 50%;
-  background: var(--playback);
+  background: var(--link);
 }
 .controls input::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--paper);
   border-radius: 50%;
-  border: none;
-  background: var(--playback);
+  background: var(--link);
 }
 
 /* Place the play icon in the clear area above the center plot in each cover. */
@@ -233,17 +233,17 @@ html:has(.player.expanded) { overflow: hidden; }
   left: 49%;
   top: 31%;
   transform: translate(-50%, -50%);
-  width: min(8.5cqw, 4.25rem);
+  width: min(7cqw, 3.5rem);
   height: auto;
-  aspect-ratio: 1.43;
-  border-radius: 21% / 30%;
-  background: var(--playback);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--link);
   transition: background-color 150ms;
 }
-.player--column[data-state="ready"] .toggle { top: 40%; width: min(6.7cqw, 3.5rem); }
-.player[data-state="ready"]:hover .toggle { background: var(--playback-hover); }
+.player--column[data-state="ready"] .toggle { top: 40%; width: min(4.65cqw, 2.375rem); }
+.player[data-state="ready"]:hover .toggle { background: var(--hover); }
 .player[data-state="ready"] .toggle:focus-visible { outline-color: var(--ink); outline-offset: 3px; }
-.player[data-state="ready"] .toggle svg { width: 44%; }
+.player[data-state="ready"] .toggle svg { width: 54%; }
 .player[data-state="ready"] .duration {
   position: absolute;
   right: 0.75rem;
@@ -255,7 +255,7 @@ html:has(.player.expanded) { overflow: hidden; }
 }
 @container (max-width: 39rem) {
   .player { --top: 1rem; --bottom: 3.875rem; font-size: 0.8125rem; }
-  .player[data-state="ready"] .toggle { left: 50%; top: calc(100% + 1.75rem); width: 3.25rem; }
+  .player[data-state="ready"] .toggle { left: 50%; top: calc(100% + 1.875rem); width: 2.75rem; }
   .controls:not([hidden]) { padding-inline: 0.2rem; }
   .clock { margin-right: 0.25rem; }
   .elapsed { margin-left: 0; }
