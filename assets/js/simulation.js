@@ -1,58 +1,127 @@
-// A movie frame represents a fixed amount of simulated time, independent of playback speed.
-for (const figure of document.querySelectorAll('.simulation')) {
-  const video = figure.querySelector('video');
-  const controls = figure.querySelector('.controls');
-  const button = controls.querySelector('button');
+// The media clock measures playback. The simulation clock follows the source frames.
+function videoTime(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+
+for (const player of document.querySelectorAll('.player')) {
+  const video = player.querySelector('video');
+  const controls = player.querySelector('.controls');
+  const toggle = controls.querySelector('.toggle');
   const slider = controls.querySelector('input');
+  const elapsed = controls.querySelector('.elapsed');
   const clock = controls.querySelector('.clock');
-  const fps = Number(figure.dataset.fps);
-  const interval = Number(figure.dataset.interval);
+  const speed = controls.querySelector('select');
+  const expand = controls.querySelector('.expand');
+  const fps = Number(player.dataset.fps);
+  const interval = Number(player.dataset.interval);
+  const last = Number(slider.max);
   const title = video.getAttribute('aria-label').toLowerCase();
+  let animation, idleTimer, resumeAfterSeek;
 
-  function showFrame(index) {
-    slider.value = index;
-    const seconds = (slider.valueAsNumber * interval).toFixed(2);
-    clock.textContent = seconds + ' s';
-    slider.setAttribute('aria-valuetext', seconds + ' seconds');
+  function showFrame(frame) {
+    const seconds = (frame * interval).toFixed(2);
+    slider.value = frame;
+    slider.style.setProperty('--played', (100 * frame / last) + '%');
+    slider.setAttribute('aria-valuetext', seconds + ' seconds of simulated time');
+    elapsed.textContent = videoTime(frame / fps);
+    clock.textContent = 't = ' + seconds + ' s';
   }
 
-  function setAction(action) {
-    button.textContent = action;
-    button.setAttribute('aria-label', action + ' ' + title);
+  function update() {
+    showFrame(Math.min(last, Math.floor(video.currentTime * fps)));
+    if (!video.paused) animation = requestAnimationFrame(update);
   }
 
-  function tick() {
-    if (video.paused) return;
-    showFrame(Math.floor(video.currentTime * fps));
-    requestAnimationFrame(tick);
+  function reveal() {
+    clearTimeout(idleTimer);
+    player.classList.remove('idle');
+    if (!video.paused) idleTimer = setTimeout(() => player.classList.add('idle'), 2000);
   }
 
-  button.addEventListener('click', () => {
-    if (video.paused) {
-      if (video.ended) video.currentTime = 0;
-      video.play();
-    } else {
-      video.pause();
+  function syncPlayback() {
+    const action = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', action + ' ' + title);
+    toggle.title = action + ' (k)';
+    player.dataset.state = video.ended ? 'ended' : video.paused ? 'paused' : 'playing';
+    cancelAnimationFrame(animation);
+    update();
+    reveal();
+  }
+
+  function togglePlayback() {
+    if (video.paused) video.play();
+    else video.pause();
+  }
+
+  function seek(frame) {
+    // Seek just inside a frame so rounding cannot select its predecessor.
+    video.currentTime = (frame + 0.05) / fps;
+    showFrame(frame);
+  }
+
+  function fullscreen() {
+    if (document.fullscreenElement === player) document.exitFullscreen();
+    else if (document.fullscreenEnabled) player.requestFullscreen();
+    else video.webkitEnterFullscreen();
+  }
+
+  player.addEventListener('click', event => {
+    if (event.target === player || event.target === video ||
+        event.target.closest('.toggle') || player.dataset.state === 'ready') {
+      toggle.focus({preventScroll: true});
+      togglePlayback();
     }
   });
   video.addEventListener('play', () => {
-    setAction('Pause');
-    tick();
+    for (const other of document.querySelectorAll('.player video')) {
+      if (other !== video) other.pause();
+    }
+    syncPlayback();
   });
-  video.addEventListener('pause', () => setAction('Play'));
-  video.addEventListener('ended', () => {
-    showFrame(slider.max);
-    setAction('Replay');
-  });
-  slider.addEventListener('input', () => {
+  video.addEventListener('pause', syncPlayback);
+  video.addEventListener('ended', syncPlayback);
+  video.addEventListener('seeked', syncPlayback);
+  player.addEventListener('pointermove', reveal);
+  player.addEventListener('focusin', reveal);
+
+  slider.addEventListener('pointerdown', () => {
+    resumeAfterSeek = !video.paused;
     video.pause();
-    setAction('Play');
-    showFrame(slider.valueAsNumber);
-    // Seek just inside the selected frame to avoid rounding back one frame.
-    video.currentTime = (slider.valueAsNumber + 0.05) / fps;
+  });
+  slider.addEventListener('input', () => seek(slider.valueAsNumber));
+  slider.addEventListener('pointerup', () => {
+    if (resumeAfterSeek) video.play();
+  });
+  speed.addEventListener('change', () => {
+    video.playbackRate = Number(speed.value);
+  });
+  expand.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+  expand.addEventListener('click', fullscreen);
+  player.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement === player ? 'Exit fullscreen' : 'Fullscreen';
+    expand.setAttribute('aria-label', label);
+    expand.title = label + ' (f)';
+    reveal();
   });
 
-  showFrame(slider.valueAsNumber);
+  player.addEventListener('keydown', event => {
+    if (event.target === speed || event.altKey || event.metaKey || event.ctrlKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'k' || (key === ' ' && event.target !== expand)) {
+      togglePlayback();
+    } else if (key === 'f' && !expand.hidden) {
+      fullscreen();
+    } else if ((key === 'arrowleft' || key === 'arrowright') && player.dataset.state !== 'ready') {
+      video.pause();
+      const next = slider.valueAsNumber + (key === 'arrowleft' ? -1 : 1);
+      seek(Math.max(0, Math.min(last, next)));
+    } else return;
+    event.preventDefault();
+    reveal();
+  });
+
+  controls.querySelector('.duration').textContent = videoTime((last + 1) / fps);
   video.controls = false;
+  player.dataset.state = 'ready';
   controls.hidden = false;
 }

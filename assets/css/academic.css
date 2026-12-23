@@ -16,6 +16,13 @@
   --gutter: 2rem;
   --gap: 4.75rem;
   --radius: 6px;
+  --frame: #fefefe;
+  --cinema: #101214;
+  --scrim: rgb(13 16 18 / 80%);
+  --rail: rgb(253 254 253 / 55%);
+  --control-hover: rgb(253 254 253 / 16%);
+  --playback: #ed0033;
+  --playback-hover: #c80020;
 }
 
 * { box-sizing: border-box; }
@@ -127,34 +134,138 @@ section { scroll-margin-top: 2rem; }
 .profiles a { display: inline-flex; align-items: center; min-height: 2.15rem; text-decoration: none; }
 .profiles a:hover { text-decoration: underline; }
 
-/* Research films retain the original titles, units and color scales. */
-.simulation { margin: 1.25rem 0; }
-.simulation video { border: 1px solid var(--rule); border-radius: var(--radius); }
+/* Keep the full scientific frame, including its labels and color scale, above the controls. */
+.simulation { margin: 1.25rem 0; container-type: inline-size; }
+.player {
+  --top: 1rem;
+  --bottom: 3.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--frame);
+  font: 500 0.875rem/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.player[data-state] { padding-block: var(--top) var(--bottom); cursor: pointer; }
+.player:fullscreen { padding: 0; background: var(--cinema); border: 0; border-radius: 0; }
+.player:fullscreen video { height: 100%; object-fit: contain; }
 .controls:not([hidden]) {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background-color: var(--wash);
-  padding: 0.45rem 1rem;
-  border-radius: 0 0 var(--radius) var(--radius);
-}
-.simulation:has(.controls:not([hidden])) video { border-radius: var(--radius) var(--radius) 0 0; }
-.controls button {
+  padding: 1.75rem 0.5rem 0.1rem;
   color: var(--paper);
-  background: var(--link);
-  border-radius: 4px;
-  border: 0;
-  padding: 0 0.875rem;
-  min-width: 5rem;
-  min-height: 44px;
-  font: 600 0.95rem/1 var(--font-body);
+  background: linear-gradient(transparent, var(--scrim) 44%, var(--cinema));
+  transition: opacity 160ms;
+  cursor: default;
+}
+.controls button, .controls select {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.controls button:not([hidden]) { display: grid; place-items: center; }
+.controls select { appearance: none; width: 3.5rem; text-align: center; font-weight: 600; }
+.controls option { background: var(--cinema); }
+.controls button:hover, .controls select:hover { background: var(--control-hover); }
+.controls :disabled { color: var(--rule); cursor: not-allowed; }
+.controls :focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.controls svg { width: 1.5rem; fill: currentColor; }
+.controls .pause, .controls .replay, .controls .exit,
+.player:is([data-state="playing"], [data-state="ended"]) .play,
+.player:fullscreen .enter { display: none; }
+.player[data-state="playing"] .pause, .player[data-state="ended"] .replay,
+.player:fullscreen .exit { display: block; }
+.elapsed { margin-left: 0.3rem; }
+.elapsed::after { content: "/"; margin: 0 0.35rem; opacity: 0.7; }
+.clock { margin-left: auto; margin-right: 1rem; }
+.player.idle:not(:has(:focus-visible, .controls:hover)) .controls { opacity: 0; pointer-events: none; }
+
+/* The slider steps by source frame even when playback speed changes. */
+.controls input {
+  --played: 0%;
+  appearance: none;
+  position: absolute;
+  inset: auto 0.875rem 2.35rem;
+  margin: 0;
+  width: calc(100% - 1.75rem);
+  height: 1.5rem;
+  background: linear-gradient(to right, var(--playback) var(--played), var(--rail) var(--played)) center / 100% 4px no-repeat;
   cursor: pointer;
 }
-.controls button:hover { background: var(--hover); }
-.controls button:active { background: var(--ink); }
-.controls button:disabled, .controls input:disabled { color: var(--muted); background: var(--wash); cursor: not-allowed; }
-.controls input { flex: 1; margin: 0; min-width: 0; height: 44px; cursor: pointer; accent-color: var(--link); }
-.clock { width: 3.8rem; color: var(--ink); text-align: right; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--playback);
+}
+.controls input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  background: var(--playback);
+}
+
+/* Place the play icon in the clear area above the center plot in each cover. */
+.player[data-state="ready"] .controls {
+  inset: var(--top) 0 var(--bottom);
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.player[data-state="ready"] .controls > :not(.toggle, .duration) { display: none; }
+.player[data-state="ready"] .toggle {
+  position: absolute;
+  left: 49%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+  width: min(8.5cqw, 4.25rem);
+  height: auto;
+  aspect-ratio: 1.43;
+  border-radius: 21% / 30%;
+  background: var(--playback);
+  transition: background-color 150ms;
+}
+.player--column[data-state="ready"] .toggle { top: 40%; width: min(6.7cqw, 3.5rem); }
+.player[data-state="ready"]:hover .toggle { background: var(--playback-hover); }
+.player[data-state="ready"] .toggle:focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+.player[data-state="ready"] .toggle svg { width: 44%; }
+.player[data-state="ready"] .duration {
+  position: absolute;
+  right: 0.75rem;
+  bottom: calc(0.75rem - var(--bottom));
+  border-radius: 4px;
+  background: var(--scrim);
+  padding: 0.15rem 0.35rem;
+  font-weight: 600;
+}
+@container (max-width: 39rem) {
+  .player { --bottom: 3.875rem; font-size: 0.8125rem; }
+  .player[data-state="ready"] .toggle { left: 50%; top: calc(100% + 1.75rem); width: 3.25rem; }
+  .controls:not([hidden]) { padding-inline: 0.2rem; }
+  .clock { margin-right: 0.25rem; }
+  .elapsed { margin-left: 0; }
+}
+@container (max-width: 20rem) {
+  .player { font-size: 0.75rem; }
+  .controls select { width: 2.7rem; }
+  .elapsed::after { margin: 0 0.15rem; }
+}
+.player:fullscreen[data-state="ready"] .toggle { left: 50%; top: 50%; width: 4.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .player .controls, .player .toggle { transition: none; }
+}
 figcaption { margin-top: 0.7rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 figcaption a { white-space: nowrap; }
 .deposit { max-width: 27.5rem; margin: 2rem auto; }
@@ -210,8 +321,6 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
   h2 { font-size: 1.65rem; margin-top: 2rem; }
   h3, .entry h2 { font-size: 1.1rem; }
   .intro { font-size: 1.125rem; }
-  .controls:not([hidden]) { gap: 0.6rem; padding: 0.2rem 0.55rem; }
-  .controls button { min-width: 4rem; padding: 0 0.4rem; }
   figcaption { font-size: 0.875rem; }
   .page__footer footer { flex-wrap: wrap; padding-block: 1rem; gap: 0.65rem; }
 }
@@ -228,6 +337,7 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
   #site-nav li a { font-size: 0.81rem; }
 }
 @media print {
+  .player[data-state] { padding: 0; }
   .controls, .skip-link, #site-nav ul, .page__footer { display: none !important; }
   #main { display: block; }
   .portrait { max-width: 6rem; }

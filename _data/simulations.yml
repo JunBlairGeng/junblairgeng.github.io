@@ -5,7 +5,7 @@ flume:
   frames: 101
   interval: 0.01
   fps: 20
-  poster_frame: 92
+  poster_frame: 90
   caption: "From left to right, implicit, semi-implicit and explicit SPH. Color indicates particle speed in m/s."
 column:
   title: Granular column collapse
@@ -14,5 +14,5 @@ column:
   frames: 51
   interval: 0.10
   fps: 2.5
-  poster_frame: 4
+  poster_frame: 20
   caption: "From left to right, implicit, semi-implicit and explicit SPH. Color indicates the magnitude of vertical velocity in m/s."
