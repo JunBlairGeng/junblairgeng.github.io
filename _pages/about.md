@@ -9,7 +9,7 @@ description: Jun Geng develops updated Lagrangian SPH methods at Stanford to mod
 simulation: true
 ---
 
-<p class="intro">I study how soils and rocks deform and fail. At Stanford, I develop smoothed particle hydrodynamics (SPH) methods with Professor Ronaldo I. Borja.</p>
+<p class="intro">I study how soils and rocks deform and fail. At Stanford, I develop updated Lagrangian smoothed particle hydrodynamics (ULSPH) methods with Professor Ronaldo I. Borja.</p>
 
 <section id="research-interests" class="feature">
   <h2>Updated Lagrangian SPH</h2>
