@@ -6,7 +6,6 @@ redirect_from:
   - /about/
   - /about.html
 description: Jun Geng develops updated Lagrangian SPH methods at Stanford to model large deformations in soils and rocks, from granular flow to impact.
-simulation: true
 ---
 
 {% assign profile = site.author %}
@@ -40,10 +39,16 @@ simulation: true
       </div>
       <div class="feature">
         <div class="feature-intro">
-          <h3>Simulating granular impact</h3>
-          <p>We simulate sand striking a barrier with a time step five times the explicit stability limit. Both implicit schemes stay stable through impact. The explicit solution breaks down at about 0.90 s.</p>
+          <h3>Updated Lagrangian SPH</h3>
+          <p>We track large deformations by using the latest particle positions as the reference for each new time step. As sand spreads, each particle retains its loading history even when its neighbors change.</p>
         </div>
-        {% include simulation.html key="flume" %}
+        {% assign mapping = '/assets/media/updated-lagrangian-mapping.png' | relative_url %}
+        <figure class="feature-mapping">
+          <a href="{{ mapping }}" aria-label="Open the full-size updated Lagrangian mapping diagram">
+            <img src="{{ mapping }}" width="1122" height="506" alt="The same material point and its neighborhood in the reference configuration on the left and the current configuration on the right.">
+          </a>
+          <figcaption>The relative deformation gradient <b><var>f</var></b> describes the local stretch and rotation as the particle moves from <var>x</var><sub>n</sub> to <var>x</var>. <a href="{{ '/research/' | relative_url }}#updated-lagrangian">How the method works</a></figcaption>
+        </figure>
         <div class="feature-results">
           <table class="benchmarks">
             <caption>Runtime on the same workstation</caption>
