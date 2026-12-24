@@ -6,9 +6,11 @@
   {%- assign kind = 'article' -%}
   {%- assign publication = 'journal' -%}
 {%- endif -%}
+{%- assign bib_authors = entry.authors | join: ' and ' | replace: 'á', "{\'a}" -%}
+{%- assign bib_title = entry.title | replace: 'SPH', '{SPH}' -%}
 @{{ kind }}{{ entry.bibkey | prepend: '{' }},
-  author = "{{ entry.authors | join: ' and ' | replace: 'á', "{\'a}" | escape }}",
-  title = "{{ entry.title | replace: 'SPH', '{SPH}' | escape }}",
+  author = "{{ bib_authors | escape }}",
+  title = "{{ bib_title | escape }}",
   {{ publication }} = "{{ entry.venue | escape }}",
   year = {{ entry.date | date: '%Y' }},{% if entry.volume %}
   volume = {{ entry.volume }},
