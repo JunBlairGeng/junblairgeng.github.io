@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-384 -256 768 512" fill="none">
+  <title>Quadrilateral elements around a circular tunnel under side pressure</title>
+  <defs>
+    <radialGradient id="shading">
+      <stop offset=".54" stop-color="#48697b" stop-opacity=".23"/>
+      <stop offset=".8" stop-color="#627f8b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8298a4" stop-opacity=".045"/>
+    </radialGradient>
+    <g id="wedge">
+      <path stroke="#587786" stroke-width=".85" opacity=".61" d="M149.2 0 148.6 15.4 146.9 30.8 144 45.8 140 60.6 134.9 74.8 128.7 88.3 121.1 100.9 112.1 112.1M163 0 162.5 17.7 161.1 35.2 158.7 52.6 155.3 69.6 150.9 86.2 145.3 102 138.3 116.6 129.2 129.2M179 0 178.6 20.2 177.4 40.4 175.5 60.3 172.8 80 169.1 99.2 164.4 117.6 158.1 134.7 149 149M197.2 0 196.9 23.1 196.1 46.2 194.7 69.2 192.7 91.9 190.1 114.2 186.5 135.8 181.2 155.8 172.4 172.4M217.6 0 217.5 26.4 217 52.8 216.3 79.1 215.3 105.3 213.9 131.2 211.8 156.6 208.3 180.7 201 201M137 0 149.2 0 163 0 179 0 197.2 0 217.6 0 240 0M136.3 13.4 148.6 15.4 162.5 17.7 178.6 20.2 196.9 23.1 217.5 26.4 240 30M134.4 26.7 146.9 30.8 161.1 35.2 177.4 40.4 196.1 46.2 217 52.8 240 60M131.1 39.8 144 45.8 158.7 52.6 175.5 60.3 194.7 69.2 216.3 79.1 240 90M126.6 52.4 140 60.6 155.3 69.6 172.8 80 192.7 91.9 215.3 105.3 240 120M120.8 64.6 134.9 74.8 150.9 86.2 169.1 99.2 190.1 114.2 213.9 131.2 240 150M113.9 76.1 128.7 88.3 145.3 102 164.4 117.6 186.5 135.8 211.8 156.6 240 180M105.9 86.9 121.1 100.9 138.3 116.6 158.1 134.7 181.2 155.8 208.3 180.7 240 210"/>
+      <g fill="#415f70" opacity=".85">
+        <circle cx="137" cy="0" r="1.65"/><circle cx="136.3" cy="13.4" r="1.65"/><circle cx="134.4" cy="26.7" r="1.65"/><circle cx="131.1" cy="39.8" r="1.65"/><circle cx="126.6" cy="52.4" r="1.65"/><circle cx="120.8" cy="64.6" r="1.65"/><circle cx="113.9" cy="76.1" r="1.65"/><circle cx="105.9" cy="86.9" r="1.65"/>
+    <circle cx="149.2" cy="0" r="1.05"/><circle cx="148.6" cy="15.4" r="1.05"/><circle cx="146.9" cy="30.8" r="1.05"/><circle cx="144" cy="45.8" r="1.05"/><circle cx="140" cy="60.6" r="1.05"/><circle cx="134.9" cy="74.8" r="1.05"/><circle cx="128.7" cy="88.3" r="1.05"/><circle cx="121.1" cy="100.9" r="1.05"/>
+    <circle cx="163" cy="0" r="1.65"/><circle cx="162.5" cy="17.7" r="1.05"/><circle cx="161.1" cy="35.2" r="1.65"/><circle cx="158.7" cy="52.6" r="1.05"/><circle cx="155.3" cy="69.6" r="1.65"/><circle cx="150.9" cy="86.2" r="1.05"/><circle cx="145.3" cy="102" r="1.65"/><circle cx="138.3" cy="116.6" r="1.05"/>
+    <circle cx="179" cy="0" r="1.05"/><circle cx="178.6" cy="20.2" r="1.05"/><circle cx="177.4" cy="40.4" r="1.05"/><circle cx="175.5" cy="60.3" r="1.05"/><circle cx="172.8" cy="80" r="1.05"/><circle cx="169.1" cy="99.2" r="1.05"/><circle cx="164.4" cy="117.6" r="1.05"/><circle cx="158.1" cy="134.7" r="1.05"/>
+    <circle cx="197.2" cy="0" r="1.65"/><circle cx="196.9" cy="23.1" r="1.05"/><circle cx="196.1" cy="46.2" r="1.65"/><circle cx="194.7" cy="69.2" r="1.05"/><circle cx="192.7" cy="91.9" r="1.65"/><circle cx="190.1" cy="114.2" r="1.05"/><circle cx="186.5" cy="135.8" r="1.65"/><circle cx="181.2" cy="155.8" r="1.05"/>
+    <circle cx="217.6" cy="0" r="1.05"/><circle cx="217.5" cy="26.4" r="1.05"/><circle cx="217" cy="52.8" r="1.05"/><circle cx="216.3" cy="79.1" r="1.05"/><circle cx="215.3" cy="105.3" r="1.05"/><circle cx="213.9" cy="131.2" r="1.05"/><circle cx="211.8" cy="156.6" r="1.05"/><circle cx="208.3" cy="180.7" r="1.05"/>
+    <circle cx="240" cy="0" r="1.65"/><circle cx="240" cy="30" r="1.05"/><circle cx="240" cy="60" r="1.65"/><circle cx="240" cy="90" r="1.05"/><circle cx="240" cy="120" r="1.65"/><circle cx="240" cy="150" r="1.05"/><circle cx="240" cy="180" r="1.65"/><circle cx="240" cy="210" r="1.05"/>
+      </g>
+    </g>
+    <g id="quadrant">
+      <use xlink:href="#wedge"/>
+      <use xlink:href="#wedge" transform="matrix(0 1 1 0 0 0)"/>
+    </g>
+    <g id="load" fill="#446273" stroke="#446273">
+      <path d="M242 0H277" fill="none" stroke-width="1.3"/>
+      <path d="M242 0L251 -3.3 249.7 0 251 3.3Z" stroke-width=".6"/>
+    </g>
+    <g id="loads">
+      <use xlink:href="#load" y="-150"/>
+    <use xlink:href="#load" y="-120"/>
+    <use xlink:href="#load" y="-90"/>
+    <use xlink:href="#load" y="-60"/>
+    <use xlink:href="#load" y="-30"/>
+    <use xlink:href="#load" y="0"/>
+    <use xlink:href="#load" y="30"/>
+    <use xlink:href="#load" y="60"/>
+    <use xlink:href="#load" y="90"/>
+    <use xlink:href="#load" y="120"/>
+    <use xlink:href="#load" y="150"/>
+    </g>
+  </defs>
+  <path fill="url(#shading)" fill-rule="evenodd" d="M-240 -240h480v480h-480z M137 0a137 137 0 1 0 -274 0a137 137 0 1 0 274 0"/>
+  <g>
+    <use xlink:href="#quadrant"/>
+    <use xlink:href="#quadrant" transform="rotate(90)"/>
+    <use xlink:href="#quadrant" transform="rotate(180)"/>
+    <use xlink:href="#quadrant" transform="rotate(270)"/>
+  </g>
+  <g stroke="#476675">
+    <rect x="-240" y="-240" width="480" height="480" stroke-width="1.35"/>
+    <circle r="137" stroke-width="1.5"/>
+    <path d="M0 -256V256M-384 0H384" stroke-dasharray="14 5 2 5" opacity=".58" stroke-width=".9"/>
+    <path d="M96.9 96.9l143.1 143.1M-96.9 96.9l-143.1 143.1M96.9 -96.9l143.1 -143.1M-96.9 -96.9l-143.1 -143.1" opacity=".6" stroke-width=".85"/>
+  </g>
+  <use xlink:href="#loads"/>
+  <use xlink:href="#loads" transform="scale(-1 1)"/>
+</svg>
