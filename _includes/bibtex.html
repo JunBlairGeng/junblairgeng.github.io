@@ -1,0 +1,18 @@
+{%- assign entry = include.paper -%}
+{%- if entry.category == 'conferences' -%}
+  {%- assign kind = 'inproceedings' -%}
+  {%- assign publication = 'booktitle' -%}
+{%- else -%}
+  {%- assign kind = 'article' -%}
+  {%- assign publication = 'journal' -%}
+{%- endif -%}
+@{{ kind }}{{ entry.bibkey | prepend: '{' }},
+  author = "{{ entry.authors | join: ' and ' | replace: 'á', "{\'a}" | escape }}",
+  title = "{{ entry.title | replace: 'SPH', '{SPH}' | escape }}",
+  {{ publication }} = "{{ entry.venue | escape }}",
+  year = {{ entry.date | date: '%Y' }},{% if entry.volume %}
+  volume = {{ entry.volume }},
+  number = {{ entry.number }},{% endif %}
+  pages = "{{ entry.pages | replace: '-', '--' }}",
+  doi = "{{ entry.doi }}"
+}

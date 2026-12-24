@@ -1,2 +1,5 @@
 {% if page.simulation %}<script src="{{ '/assets/js/simulation.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+{% if page.collection == 'publications' or page.url == '/publications/' %}
+  <script src="{{ '/assets/js/citations.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}
 {% include analytics.html %}

@@ -1,0 +1,1 @@
+{{ include.test.minutes.explicit | times: 1.0 | divided_by: include.test.minutes.semi_implicit | round: 2 | append: '×' | replace: '.0×', '×' }}

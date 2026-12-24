@@ -82,7 +82,7 @@ for (const player of document.querySelectorAll('.player')) {
   }
 
   player.addEventListener('click', event => {
-    if (event.target === player || event.target === video ||
+    if (event.target === player || event.target.closest('.plot-frame') ||
         event.target.closest('.toggle') || player.dataset.state === 'ready') {
       toggle.focus({preventScroll: true});
       togglePlayback();

@@ -230,17 +230,40 @@ ul, ol { list-style: none; padding: 0; }
 .news-item div a { margin: 0 0 -.55rem; }
 .feature {
   display: grid;
-  grid-template-columns: 36fr 58fr;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 58fr);
+  grid-template-rows: auto auto;
+  column-gap: 6%;
   align-items: center;
-  gap: 6%;
   border-top: 1px solid var(--rule);
   padding-top: 1.5rem;
 }
-.feature > div, .feature .simulation { min-width: 0; }
+.feature-intro { align-self: end; }
 .feature h3 { text-wrap: pretty; font-size: 1.3rem; }
-.feature p { margin-block: .75rem; }
-.feature .simulation { margin: 0; }
+.feature-intro p { margin-block: .65rem 0; }
+.feature .simulation { grid-column: 2; grid-row: 1 / 3; margin: 0; min-width: 0; }
 .feature figcaption { font-size: .945rem; }
+.feature-results { grid-column: 1; grid-row: 2; align-self: start; }
+.benchmarks {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+.benchmarks caption { text-align: left; color: var(--ink); font-weight: 600; padding-bottom: .3rem; }
+.benchmarks th, .benchmarks td {
+  padding: .31rem .2rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+.benchmarks th { font-weight: 400; }
+.benchmarks thead { background: var(--wash); }
+.benchmarks th:first-child { text-align: left; padding-left: .35rem; }
+.benchmarks tr > :last-child { padding-right: .35rem; }
+.benchmarks strong, .benchmark-note strong { color: var(--ink); }
+.feature .timing-note { color: var(--muted); margin-top: .38rem; font-size: .95rem; }
 .education-list li { grid-template-columns: 10rem 1fr auto; padding-block: 1rem; }
 .education-list span { color: var(--muted); }
 .education-list strong { font-weight: 500; color: var(--ink); }
@@ -291,8 +314,19 @@ ul, ol { list-style: none; padding: 0; }
 .profiles a { display: inline-flex; align-items: center; min-height: 2.15rem; text-decoration: none; }
 .profiles a:hover { text-decoration: underline; }
 
-/* Keep the full scientific frame, including its labels and color scale, above the controls. */
+/* The labels follow the centers of the three plots, excluding the color bar. */
 .simulation { margin: 1.25rem 0; container-type: inline-size; }
+.plot-headings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 8% .42rem 2%;
+  text-align: center;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.simulation--column .plot-headings { padding-inline: 1.3% 3.4%; }
+.method-picker, .plot-scale { display: none; }
 .player {
   --top: 1.5rem;
   --bottom: 3rem;
@@ -307,8 +341,9 @@ ul, ol { list-style: none; padding: 0; }
 .player[data-state] { padding-block: var(--top) var(--bottom); cursor: pointer; }
 html:has(.player.expanded) { overflow: hidden; }
 .simulation:has(.expanded) { position: fixed; inset: 0; margin: 0; z-index: 2; }
-.player.expanded + figcaption { display: none; }
+.simulation:has(.expanded) .plot-headings, .player.expanded + figcaption { display: none; }
 .player:is(:fullscreen, .expanded) { height: 100%; padding: 0; background: var(--cinema); border: 0; border-radius: 0; }
+.player:is(:fullscreen, .expanded) .plot-frame { height: 100%; }
 .player:is(:fullscreen, .expanded) video { height: 100%; object-fit: contain; }
 .controls:not([hidden]) {
   position: absolute;
@@ -420,6 +455,83 @@ html:has(.player.expanded) { overflow: hidden; }
   .clock { margin-right: 0.25rem; }
   .elapsed { margin-left: 0; }
 }
+/* Pan across one video so each method keeps the same frame and playback rate.
+   The last strip of each poster holds the fixed velocity scale for all three plots. */
+@container (max-width: 33rem) {
+  .plot-headings:has(~ .player[data-state]) { display: none; }
+  .method-picker:has(+ .player[data-state]:not(.expanded)) {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: .4rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: clamp(.875rem, 4.4cqw, 1rem);
+  }
+  .method-picker label {
+    display: grid;
+    position: relative;
+    place-items: center;
+    min-height: 2.75rem;
+    flex: 1 0 auto;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .method-picker input {
+    position: absolute;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .method-picker label:hover { color: var(--hover); }
+  .method-picker label:has(:checked) {
+    color: var(--ink);
+    border-color: var(--link);
+    background: var(--wash);
+    font-weight: 600;
+  }
+  .method-picker label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: -3px; }
+
+  /* Source widths in pixels. The flume panels are 538 px apart, the columns 686 px. */
+  .player--flume {
+    --plot-widths: 538fr 92fr;
+    --plot-ratio: 630 / 624;
+    --left: 2.85%;
+    --middle: 45.48%;
+    --right: 88.11%;
+    --scale: 97.42%;
+  }
+  .player--column {
+    --plot-widths: 648fr 96fr;
+    --plot-ratio: 744 / 328;
+    --left: 3.11%;
+    --middle: 48.51%;
+    --right: 93.92%;
+    --scale: 100%;
+  }
+  .method-picker:has([value="implicit"]:checked) + .player { --panel: var(--left); }
+  .method-picker:has([value="semi"]:checked) + .player { --panel: var(--middle); }
+  .method-picker:has([value="explicit"]:checked) + .player { --panel: var(--right); }
+  .method-picker:has(input:checked:not([value="all"])) + .player[data-state]:not(:fullscreen, .expanded) .plot-frame {
+    display: grid;
+    grid-template-columns: var(--plot-widths);
+    grid-template-rows: minmax(0, 1fr);
+    aspect-ratio: var(--plot-ratio);
+  }
+  .method-picker:has(input:checked:not([value="all"])) + .player[data-state]:not(:fullscreen, .expanded) .plot-frame > * {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--panel) center;
+  }
+  .method-picker:has(input:checked:not([value="all"])) + .player[data-state]:not(:fullscreen, .expanded) .plot-scale {
+    object-position: var(--scale) center;
+  }
+}
 @container (max-width: 20rem) {
   .player { font-size: 0.75rem; }
   .controls select { width: 2.7rem; }
@@ -490,10 +602,52 @@ figcaption a { white-space: nowrap; }
 .venue { color: var(--muted); }
 .byline + .venue { margin-top: 0.12rem; }
 .venue, .byline, .paper-links { font-size: 1.075rem; }
-.paper-links { margin-top: 0.6rem; }
-.paper-links > a { float: left; margin-right: 1.6rem; }
-.paper-links summary { cursor: pointer; list-style-position: inside; width: fit-content; margin-left: 7rem; }
-details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem; font-size: 1.025rem; }
+.byline strong { color: var(--ink); }
+.paper-links { margin-top: .45rem; display: flow-root; }
+.paper-links > a, .copy-bibtex {
+  float: left;
+  margin: 0 clamp(.7rem, 3vw, 1.4rem) 0 0;
+}
+.paper-links > a, .paper-links summary, .copy-bibtex { line-height: 2.75rem; }
+.copy-bibtex {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  color: var(--link);
+  min-width: 5.9em;
+  cursor: pointer;
+}
+.copy-bibtex:hover, .copy-bibtex:active { color: var(--hover); }
+.paper-links summary { list-style-position: inside; cursor: pointer; }
+.paper-links details p {
+  clear: both;
+  border-left: 2px solid var(--rule);
+  padding-left: 1rem;
+  font-size: 1.025rem;
+}
+.copy-status { display: block; clear: both; }
+.copy-status:has(+ .bibtex[hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.bibtex {
+  font: inherit;
+  font-size: .94rem;
+  background: var(--wash);
+  margin-block: .55rem 0;
+  padding: .85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .page:has(.byline) h1 { font-size: clamp(1.85rem, 3vw, 2.5rem); }
 .back { border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 2.5rem; }
 .index li { margin-top: 0.75rem; }
@@ -506,7 +660,7 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
 
 @media (max-width: 65rem) {
   .bio::before { mask-image: linear-gradient(100deg, transparent, #0003 59%, #000 79%); }
-  .feature { gap: 4%; grid-template-columns: 40fr 56fr; }
+  .feature { column-gap: 4%; grid-template-columns: minmax(0, 40fr) minmax(0, 56fr); }
   .news-item { grid-template-columns: 6.2rem 1.5rem minmax(0, 1fr); }
   .dated, .education-list li { grid-template-columns: 8.7rem minmax(0, 1fr); }
   .education-list li > span:last-child { grid-column: 2; font-size: .96rem; }
@@ -517,7 +671,8 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
   #site-nav a { font-size: 1.06rem; }
   .bio-body p { margin-top: .95rem; }
   .feature { display: block; }
-  .feature p { max-width: none; margin-bottom: 0; }
+  .feature p { max-width: none; }
+  .benchmarks { max-width: 32rem; }
   .feature .simulation { margin-top: .95rem; }
   .section-links { column-gap: 1.2rem; }
 }
@@ -608,6 +763,8 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
   .feature > div a { font-size: .9rem; }
   .feature figcaption { font-size: .925rem; }
   .runtime { font-size: .83rem; }
+  .benchmarks { font-size: clamp(.875rem, 4.2vw, 1rem); }
+  .feature .timing-note { font-size: .89rem; }
   .page__footer p { flex-basis: 100%; }
 }
 @media (max-width: 24rem) {
@@ -622,7 +779,7 @@ details p { clear: both; border-left: 2px solid var(--rule); padding-left: 1rem;
 }
 @media print {
   .player[data-state] { padding: 0; }
-  .controls, .skip-link, #site-nav ul, .page__footer, .bio::before, .masthead::after, .section-links { display: none !important; }
+  .method-picker, .copy-bibtex, .controls, .skip-link, #site-nav ul, .page__footer, .bio::before, .masthead::after, .section-links { display: none !important; }
   #main:has(> .sidebar) { display: block; }
   .profile .portrait { max-width: 6rem; }
   figure, .entry, .news-item, .education-list li { break-inside: avoid; }

@@ -1,10 +1,16 @@
 {% assign paper = include.paper %}
-<p class="byline">{{ paper.authors }}</p>
+{% assign byline = paper.authors | array_to_sentence_string | escape | replace: 'Geng, J.', '<strong>Geng, J.</strong>' %}
+<p class="byline">{{ byline }}</p>
 <p class="venue"><cite>{{ paper.venue }}</cite>{% unless paper.category == 'conferences' or include.dated %}, {{ paper.date | date: "%Y" }}{% endunless %}</p>
+{% unless include.compact %}
 <div class="paper-links">
   <a href="https://doi.org/{{ paper.doi }}" aria-label="Read paper, {{ paper.title | escape }}">Read paper</a>
+  <button type="button" class="copy-bibtex" aria-label="Copy BibTeX for {{ paper.title | escape }}" hidden>Copy BibTeX</button>
   <details>
     <summary aria-label="Cite {{ paper.title | escape }}">Cite</summary>
-    <p>{{ paper.authors }} ({{ paper.date | date: "%Y" }}). {{ paper.title }}. <cite>{{ paper.venue }}</cite>{% if paper.pages %}, {{ paper.pages }}{% endif %}. <a href="https://doi.org/{{ paper.doi }}">https://doi.org/{{ paper.doi }}</a></p>
+    <p>{{ byline }} ({{ paper.date | date: "%Y" }}). {{ paper.title }}. <cite>{{ paper.venue }}</cite>{% if paper.volume %}, {{ paper.volume }}({{ paper.number }}){% endif %}{% if paper.pages %}, {{ paper.pages | replace: '-', '–' }}{% endif %}. <a href="https://doi.org/{{ paper.doi }}">https://doi.org/{{ paper.doi }}</a></p>
   </details>
+  <span class="copy-status" role="status"></span>
+  <pre class="bibtex" tabindex="0" hidden>{% include bibtex.html paper=paper %}</pre>
 </div>
+{% endunless %}

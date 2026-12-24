@@ -5,9 +5,14 @@ category: manuscripts
 permalink: /publication/2026-09-21-implicit-semi-implicit-sph-geomechanics/
 date: 2026-09-21
 venue: "International Journal for Numerical and Analytical Methods in Geomechanics"
-authors: "Geng, J., and Borja, R. I."
+authors:
+  - "Geng, J."
+  - "Borja, R. I."
+bibkey: Geng2026Implicit
 doi: "10.1002/nag.70445"
-pages: "50(18), 6380-6395"
+volume: 50
+number: 18
+pages: "6380-6395"
 selected: true
 excerpt: "Updated Lagrangian SPH tracks finite deformation as particle neighborhoods change. We test implicit and semi-implicit schemes in column collapse and granular impact."
 ---

@@ -1,8 +1,21 @@
 {% assign movie = site.data.simulations[include.key] %}
 {% assign file = include.key | prepend: '/assets/media/' | relative_url %}
-<figure class="simulation">
+{% assign poster = file | append: '.webp?frame=' | append: movie.poster_frame %}
+<figure class="simulation simulation--{{ include.key }}">
+  <div class="plot-headings">
+    <span>Fully implicit</span><span>Semi-implicit</span><span>Explicit</span>
+  </div>
+  <div class="method-picker" role="radiogroup" aria-label="{{ movie.title }} view">
+    <label><input type="radio" name="view-{{ include.key }}" value="all">All</label>
+    <label><input type="radio" name="view-{{ include.key }}" value="implicit">Fully implicit</label>
+    <label><input type="radio" name="view-{{ include.key }}" value="semi" checked>Semi-implicit</label>
+    <label><input type="radio" name="view-{{ include.key }}" value="explicit">Explicit</label>
+  </div>
   <div class="player player--{{ include.key }}" data-interval="{{ movie.interval }}" data-fps="{{ movie.fps }}">
-    <video controls muted playsinline preload="none" width="{{ movie.width }}" height="{{ movie.height }}" src="{{ file }}.mp4" poster="{{ file }}.webp?frame={{ movie.poster_frame }}" aria-label="{{ movie.title }}" aria-describedby="{{ include.key }}-description"></video>
+    <div class="plot-frame">
+      <video controls muted playsinline preload="none" width="{{ movie.width }}" height="{{ movie.height }}" src="{{ file }}.mp4" poster="{{ poster }}" aria-label="{{ movie.title }}" aria-describedby="{{ include.key }}-description"></video>
+      <img class="plot-scale" alt="" src="{{ poster }}" width="{{ movie.width }}" height="{{ movie.height }}">
+    </div>
     <div class="controls" hidden>
       <button type="button" class="toggle" aria-label="Play {{ movie.title | downcase }}" aria-keyshortcuts="k" title="Play (k)">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -30,5 +43,5 @@
       </button>
     </div>
   </div>
-  <figcaption id="{{ include.key }}-description">{{ movie.caption }} <a href="{{ file }}.mp4" aria-label="Open full-size video of {{ movie.title | downcase }}">Full size</a></figcaption>
+  <figcaption id="{{ include.key }}-description">Both implicit schemes use updated Lagrangian SPH. {{ movie.caption }} <a href="{{ file }}.mp4" aria-label="Open full-size video of {{ movie.title | downcase }}">Full size</a></figcaption>
 </figure>

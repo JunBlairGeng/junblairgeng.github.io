@@ -5,7 +5,11 @@ category: conferences
 permalink: /publication/2026-03-05-probabilistic-tunnel-collapse/
 date: 2026-03-05
 venue: "Geo-Congress 2026"
-authors: "Geng, J., del Castillo, E. M., and Borja, R. I."
+authors:
+  - "Geng, J."
+  - "del Castillo, E. M."
+  - "Borja, R. I."
+bibkey: Geng2026Tunnel
 doi: "10.1061/9780784486719.021"
 pages: "208-217"
 selected: true

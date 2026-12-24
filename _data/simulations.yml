@@ -1,18 +1,28 @@
 flume:
   title: Granular flow down a flume
+  benchmark: Flume
+  minutes:
+    explicit: 15
+    implicit: 13
+    semi_implicit: 5
   width: 1800
   height: 624
   frames: 101
   interval: 0.01
   fps: 20
   poster_frame: 90
-  caption: "Fully implicit (left) and semi-implicit (center) updated Lagrangian SPH compared with explicit SPH (right). Color indicates particle speed in m/s."
+  caption: "Color shows particle speed (0–5 m/s)."
 column:
   title: Granular column collapse
+  benchmark: Column
+  minutes:
+    explicit: 60
+    implicit: 34
+    semi_implicit: 11
   width: 2160
   height: 328
   frames: 51
   interval: 0.10
   fps: 2.5
   poster_frame: 20
-  caption: "Fully implicit (left) and semi-implicit (center) updated Lagrangian SPH compared with explicit SPH (right). Color indicates the magnitude of vertical velocity in m/s."
+  caption: "Color shows the magnitude of vertical velocity (0–3 m/s)."
