@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 440" fill="none" stroke="#9fb3be" stroke-width="1.1">
+  <defs>
+    <path id="ridge" d="M-490-145 C-422-188-374-151-304-201 S-209-210-167-255 C-135-291-109-374-22-339 C78-298 111-300 159-248 S271-176 267-77 C266-31 341 12 284 74 S133 107 93 174 C68 216 67 256 12 281 C-47 309-111 265-180 296 C-235 321-233 412-315 426 C-438 446-487 373-457 295 C-437 244-286 213-342 151 C-395 97-498 177-539 99 S-590-82-490-145Z" vector-effect="non-scaling-stroke"/>
+  </defs>
+  <g transform="translate(574 138) rotate(-16)">
+    <use xlink:href="#ridge" transform="scale(.29)"/>
+    <use xlink:href="#ridge" transform="scale(.34)"/>
+    <use xlink:href="#ridge" transform="scale(.39)"/>
+    <use xlink:href="#ridge" transform="scale(.44)"/>
+    <use xlink:href="#ridge" transform="scale(.49)"/>
+    <use xlink:href="#ridge" transform="scale(.54)"/>
+    <use xlink:href="#ridge" transform="scale(.59)"/>
+    <use xlink:href="#ridge" transform="scale(.64)"/>
+    <use xlink:href="#ridge" transform="scale(.69)"/>
+    <use xlink:href="#ridge" transform="scale(.74)"/>
+    <use xlink:href="#ridge" transform="scale(.79)"/>
+    <use xlink:href="#ridge" transform="scale(.84)"/>
+    <use xlink:href="#ridge" transform="scale(.89)"/>
+    <use xlink:href="#ridge" transform="scale(.94)"/>
+    <use xlink:href="#ridge" transform="scale(.99)"/>
+    <use xlink:href="#ridge" transform="scale(1.04)"/>
+    <use xlink:href="#ridge" transform="scale(1.09)"/>
+    <use xlink:href="#ridge" transform="scale(1.14)"/>
+    <use xlink:href="#ridge" transform="scale(1.19)"/>
+    <use xlink:href="#ridge" transform="scale(1.24)"/>
+    <use xlink:href="#ridge" transform="scale(1.29)"/>
+    <use xlink:href="#ridge" transform="scale(1.34)"/>
+    <use xlink:href="#ridge" transform="scale(1.39)"/>
+    <use xlink:href="#ridge" transform="scale(1.44)"/>
+    <use xlink:href="#ridge" transform="scale(1.49)"/>
+    <use xlink:href="#ridge" transform="scale(1.54)"/>
+    <use xlink:href="#ridge" transform="scale(1.59)"/>
+    <use xlink:href="#ridge" transform="scale(1.64)"/>
+  </g>
+</svg>

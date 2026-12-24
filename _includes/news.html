@@ -1,0 +1,37 @@
+{% assign updates = site.data.news | sort: 'date' | reverse %}
+{% assign count = include.limit | default: updates.size %}
+{% assign cv = site.data.navigation.main | where: 'pdf', true | first %}
+<ol class="news-list{% if include.limit %} news-list--short{% endif %}">
+  {% for update in updates limit:count %}
+    {% if update.date.size == 7 %}
+      {% assign label = update.date | append: '-01' | date: '%b %Y' %}
+    {% else %}
+      {% assign label = update.period | default: update.date %}
+    {% endif %}
+    {% if update.cv_page %}
+      {% assign target = cv.url | relative_url | append: '#page=' | append: update.cv_page %}
+      {% assign source = 'CV (PDF), page ' | append: update.cv_page %}
+    {% else %}
+      {% assign target = update.url | relative_url %}
+      {% assign source = update.link %}
+    {% endif %}
+    {% if update.cv_page or update.url contains '://' %}
+      {% assign direction = 'external' %}
+    {% else %}
+      {% assign direction = 'arrow' %}
+    {% endif %}
+    <li class="news-item">
+      <time datetime="{{ update.date }}">{{ label }}</time>
+      <span class="news-symbol">{% include icon.html name=update.icon %}</span>
+      {% if include.limit %}
+        <a class="news-title" href="{{ target }}" aria-label="{{ update.title | escape }}. {{ source | escape }}" title="{{ source | escape }}"><span>{{ update.title | escape }}</span> {% include icon.html name=direction %}</a>
+      {% else %}
+        <div>
+          <h2>{{ update.title | escape }}</h2>
+          {% if update.detail %}<p>{{ update.detail | escape }}</p>{% endif %}
+          <a href="{{ target }}">{{ source | escape }} {% include icon.html name=direction %}</a>
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>

@@ -1,4 +1,6 @@
 main:
+  - title: News
+    url: /news/
   - title: Research
     url: /research/
   - title: Publications
@@ -7,3 +9,4 @@ main:
     url: /teaching/
   - title: CV (PDF)
     url: /files/Jun_Geng_Curriculum_Vitae.pdf
+    pdf: true

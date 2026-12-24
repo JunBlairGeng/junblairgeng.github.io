@@ -1,8 +1,8 @@
 {% assign paper = include.paper %}
 <p class="byline">{{ paper.authors }}</p>
-<p class="venue"><cite>{{ paper.venue }}</cite>{% unless paper.category == 'conferences' %}, {{ paper.date | date: "%Y" }}{% endunless %}</p>
+<p class="venue"><cite>{{ paper.venue }}</cite>{% unless paper.category == 'conferences' or include.dated %}, {{ paper.date | date: "%Y" }}{% endunless %}</p>
 <div class="paper-links">
-  <a href="https://doi.org/{{ paper.doi }}" aria-label="Read the paper, {{ paper.title | escape }}">Read paper</a>
+  <a href="https://doi.org/{{ paper.doi }}" aria-label="Read paper, {{ paper.title | escape }}">Read paper</a>
   <details>
     <summary aria-label="Cite {{ paper.title | escape }}">Cite</summary>
     <p>{{ paper.authors }} ({{ paper.date | date: "%Y" }}). {{ paper.title }}. <cite>{{ paper.venue }}</cite>{% if paper.pages %}, {{ paper.pages }}{% endif %}. <a href="https://doi.org/{{ paper.doi }}">https://doi.org/{{ paper.doi }}</a></p>

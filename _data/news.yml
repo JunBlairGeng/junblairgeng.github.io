@@ -1,0 +1,50 @@
+# Use a quoted YYYY-MM or YYYY. The homepage shows the four latest entries.
+# Use period for a multi-year fellowship. CV pages refer to the PDF in navigation.yml.
+- date: "2026-12"
+  icon: exam
+  title: Passed the NCEES PE Civil exam in geotechnical engineering
+  cv_page: 3
+
+- date: "2026-09"
+  icon: paper
+  title: Published a first-author paper on implicit and semi-implicit SPH
+  detail: Ronaldo I. Borja and I modeled how a sand column collapses and how flowing sand strikes a barrier.
+  url: https://doi.org/10.1002/nag.70445
+  link: Read the journal article
+
+- date: "2026-07"
+  icon: scholar
+  title: Defended my PhD dissertation at Stanford University
+  detail: My dissertation examines how implicit and explicit smoothed particle hydrodynamics methods model large deformations in soils and rocks.
+  cv_page: 1
+
+- date: "2026-03"
+  icon: conference
+  title: Coauthored two Geo-Congress papers on tunnel collapse and slope failure
+  detail: One study examines how variations in soil strength affect tunnel collapse. The other follows a slope failure as it spreads through sensitive clay.
+  url: /publications/#conferences
+  link: View both papers
+
+- date: "2025"
+  icon: conference
+  title: Presented at the Engineering Mechanics Institute Conference in Anaheim
+  detail: I discussed how spatial variation in soil properties affects the stability of a tunnel face.
+  cv_page: 2
+
+- date: "2024"
+  period: 2024–25
+  icon: fellowship
+  title: Received Stanford’s Leavell Fellowship on Sustainable Built Environment
+  cv_page: 2
+
+- date: "2023-05"
+  icon: research
+  title: Joined Lawrence Livermore National Laboratory as a summer intern
+  detail: With Souheil Ezzedine, I simulated how mine geometry and soil conditions affect the collapse of a coal mine.
+  cv_page: 1
+
+- date: "2020"
+  period: 2020–21
+  icon: fellowship
+  title: Received Stanford’s School of Engineering Graduate Fellowship
+  cv_page: 2
