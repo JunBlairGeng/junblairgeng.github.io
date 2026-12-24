@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Computational geomechanics
+title: Jun Geng – Computational Geomechanics at Stanford
 permalink: /
 redirect_from:
   - /about/

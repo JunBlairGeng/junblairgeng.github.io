@@ -141,8 +141,12 @@ og_image                 :  # Open Graph/Twitter default site image
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
   type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
+  name                   : "Jun Geng"
+  alternate_names:
+    - "Jun Blair Geng"
+    - "Jun (Blair) Geng"
   links:
+    - "https://profiles.stanford.edu/jun-geng"
     - "https://scholar.google.com/citations?user=d_yQt6YAAAAJ&hl=en"
     - "https://orcid.org/0009-0003-8566-5895"
     - "https://www.researchgate.net/profile/Jun-Geng-7"
